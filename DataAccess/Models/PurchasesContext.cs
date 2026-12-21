@@ -231,6 +231,14 @@ namespace DataAccess.Models
                     .ValueGeneratedOnAddOrUpdate();
             });
 
+            modelBuilder.Entity<UserSettingsRow>(entity =>
+            {
+                entity.ToTable("user_settings");
+                entity.HasKey(row => row.UserId);
+                entity.Property(row => row.UserId).HasColumnName("user_id");
+                entity.Property(row => row.SettingsJson).HasColumnName("settings_json").HasColumnType("json");
+            });
+
             modelBuilder.Entity<User>(entity =>
             {
                 entity.ToTable("user");

@@ -38,7 +38,7 @@ namespace Legacy.Dashboard
         {
             var yearToPension = pensionAge - currentAge;
 
-            var fireAges = returnRates
+            var fireAges = (currentAge >= 0 ? returnRates : Enumerable.Empty<decimal>())
                 .ToDictionary(returnRate => returnRate, returnRate =>
                 Calculator.FireAge(ledger.Income, ledger.Expenses, ledger.Fortune, returnRate, currentAge, pensionAge));
 
