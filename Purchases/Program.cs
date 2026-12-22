@@ -48,6 +48,7 @@ builder.Services.AddScoped<ILegacyPostingQueryRepository, LegacyPostingQueryRepo
 builder.Services.AddScoped<ISubCategoryRepository, SubCategoryRepository>();
 builder.Services.AddScoped<ILegacyLossService, LegacyLossService>();
 builder.Services.AddScoped<IDashboardService, DashboardService>();
+builder.Services.AddScoped<IUserSettingsRepository, UserSettingsRepository>();
 builder.Services.AddScoped<IUserService, UserService>();
 
 var app = builder.Build();
